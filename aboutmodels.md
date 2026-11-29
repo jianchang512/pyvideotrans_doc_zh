@@ -6,6 +6,11 @@ description: 语音识别模型、TTS模型、字幕翻译模型、说话人分�
 
 # 本软件涉及所有模型和下载地址
 
+> 某些集成的第三方工具，如 audio.cpp / whisper.cpp 第一次使用时，将自动下载官方预编译好的二进制文件，均从 huggingface.co 下载，由于某些工具官方仅在 GitHub 发布，未存储于 huggingface, 因此本开发者自行搬运该工具至huggingface, 至于为什么不直接从 GitHub 下载， 原因是中国大陆非科学上网时，访问 github.com 要么极其缓慢，要么压根不可用，又无可靠镜像站，下载大文件几乎无法成功，而 huggingface.co 虽被墙，但国内镜像站点(hf-mirror.com)相对可靠速度也尚可。 
+> 
+> 下载地址 https://huggingface.co/mortimerme/repocollect/tree/main
+
+
 本页面列出所有用到的模型下载地址、下载后本地存放位置，若自动下载总是失败，可先删掉已下载的模型文件，然后尝试手动下载。
 
 为减小软件体积，不内置任何模型，将在第一次使用时自动在线下载，主要从国外模型仓库`huggingface.co`、国内镜像站`hf-mirror.com`和 阿里魔塔`modelscope.cn`下载

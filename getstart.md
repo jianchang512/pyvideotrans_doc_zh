@@ -5,9 +5,9 @@ description: pyVideoTrans 视频翻译软件的完整使用教程
 
 # 使用文档-全面指南
 
-> 本页面文档匹配 `v4.19` 版本
+> 本页面文档匹配 `v4.20` 版本
 
-![](https://pvtr2.pyvideotrans.com/1794901542042_image.png)
+![](https://pvtr2.pyvideotrans.com/1795933425105_image.png)
 
 **核心功能：视频翻译 / 语音转录 / 文字配音 / 翻译字幕**
 
@@ -24,7 +24,7 @@ description: pyVideoTrans 视频翻译软件的完整使用教程
 :::
 
 :::details 问: 是否有额度、时长、功能等限制？
-答: 软件本身无任何限制，支持 `本地模型、免费API、付费API` 等多种渠道，如果使用前两种(本地模型/免费API)，无需任何花费，如果使用 付费API(如 DeepSeek/Gemini)，你需自行在相应平台充值并获取密钥，将密钥填写在软件中，费用由对应厂商直接收取，软件仅提供技术对接方案。
+答: 软件本身无任何限制，支持 `本地模型、免费API付费API` 等多种渠道，如果使用前两种(本地模型/免费API)，无需任何花费，如果使用 付费API(如 DeepSeek/Gemini)，你需自行在相应平台充值并获取密钥，将密钥填写在软件中，费用由对应厂商直接收取，软件仅提供技术对接方案。
 :::
 
 :::details 问: 翻译结果能否上传到 Youtube 等平台？版权如何解决？
@@ -139,7 +139,7 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 
 ## 三、界面概览
 
-![](https://pvtr2.pyvideotrans.com/1794901542042_image.png)
+![](https://pvtr2.pyvideotrans.com/1795933425105_image.png)
 
 启动软件后，主界面从上到下分为以下几行：
 
@@ -196,25 +196,23 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 
 **界面元素**:
 
-- **`语音识别`**:
+- **`语音识别`部分渠道**:
 
-| 渠道 | 推荐场景 | 说明 |
+| 渠道 | 推荐场景 | 硬件加速 |
 |------|---------|------|
-| `faster-whisper(内置)` | **默认**,tiny模型最快但精度最低，large-v3精度最高但最慢 | 速度快，支持所有内置语言 |
-| `openai-whisper(内置)` | tiny模型最快但精度最低，large-v3精度最高但最慢 | 准确度略高但速度略慢，支持所有内置语言 |
-| `Qwen-ASR(内置)` | 中英日及其他十多种常见语言 | 中文识别效果好 |
-| `DeepSeek` | DeepSeek的语音识别付费API | 国内推荐尝试 |
-| `阿里FunASR(内置)` | 中英日为主，可选 paraformer/sensevoice/Fun-ASR-Nano多种模型 |-|
-| `Aduio.cpp` | 基于 audio.cpp 的语音识别，可选7种模型(qwenasr/funasr/parakeet/nemotron等) | - |
-| `Nemotron-3.5-asr-0.6b(内置)` | 拉丁语系语言及日韩越等40种 | 英伟达开源模型 |
-| `Moss-Diarize(内置)` | 中文及其他十多种常见语言 | 90分钟内音视频支持返回说话人，无需单独分离模型 |
-| `Whisper.cpp(Win内置)` | faster-whisper变体，在Windows上已内置 whisper.cpp，可直接使用，MacOS和Linux上需自行单独部署| whisper模型的c++版 |
-| `Firered中文(内置)` | 中文及中文方言视频 | 小红书开源模型 纯CPU运行 |
-| `Dolphin亚洲语言(内置)` | 东亚语言、东南亚及中东语言，专注亚洲小语种 |  纯CPU运行 |
-| `OmnilingualASR(内置)` | 支持所有内置语言，范围广 | facebook开源，支持语言多但效果不佳 纯CPU运行 |
+| [faster-whisper(内置)](/faster) | 速度快、质量高，支持所有内置语言。 |  支持nvidia显卡加速(Windows上若选中了硬件加速但本机不支持cuda而支持vulkan，将会自动路由到`Whisper.cpp`渠道执行，以便尽量使用硬件加速)  |
+| [openai-whisper(内置)](/openaiwhisper) | 相比faster-whisper,准确度高速度略慢，支持所有内置语言 |支持nvidia显卡加速 |
+| [Aduio.cpp](/audiocpp) | 基于 Audio.cpp 的语音识别，可选模型(fun_asr_nano/qwen3_asr/sense_asr/moss_transcribe_diarize/parakeet_tdt/nemotron_asr/haas_asr/vibevoice_asr),自动下载预编译的二进制audio.cpp文件 | 支持nvidia/vulkan/mps加速 | 
+| [Qwen-ASR(内置)](/qwenasrlocal) | 中文效果佳，支持多数10多种主要语言，速度较慢 | 支持nvidia/mps加速 |
+| [FunASR(内置)](/funasr) | 中英为主，中文效果佳，模型可选(Fun-asr-nano/SenseVoicesmall) | 支持nvidia加速 |
+| Nemotron-3.5-asr-0.6(内置) | [拉丁语系及日韩越等40种](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b#supported-languages) | 支持nvidia/mps加速 | 
+| Firered中文(内置) | 仅支持中文及20中文方言 | 纯CPU运行 | 
+| Dolphin(内置) | 亚洲语言专用模型，支持40多东亚、东南亚、南亚语言 | 纯CPU运行 |
+| Omnilingual ASR(内置) | 支持1600多种语言，包括各种小众、罕见语言 | 纯CPU运行 |
+| `Whisper.cpp(内置)` | Windows/linux自动下载二进制预编译包，MacOS上需自行单独安装whisper.cpp| 支持nvidia/vulkan/metal加速 |
+
 
 - **`识别模型`**：选择不同的识别渠道，会显示不同的模型，其中 faster-whisper/openai-whisper 渠道可供选择模型如下
-
 	* `tiny` → 最快，准确度低
 	* `base` / `small` → 平衡之选
 	* `medium` → 较好效果
@@ -292,7 +290,7 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 :::
 
 
-> [点击查看 所有支持的语音识别渠道](https://pyvideotrans.com/yuyinshibiequdao)
+> [点击查看 支持的所有语音识别渠道](/yuyinshibiequdao)
 
 
 ### 步骤 3：选择翻译渠道
@@ -330,7 +328,7 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 :::
 
 
-> [点击查看 所有支持的翻译渠道](https://pyvideotrans.com/fanyiqudao)
+> [点击查看 所有支持的翻译渠道](/fanyiqudao)
 
 
 ### 步骤 4：选择配音渠道(对字幕进行配音)
@@ -346,18 +344,18 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 | 渠道 | 说明 |
 |------|------|
 | `Edge-TTS(免费)` | **默认推荐**，微软免费接口，声音自然，支持所有内置语言 |
-| `Qwen3-TTS(内置)` | 阿里本地模型，效果好速度慢，支持克隆，中英日为主，十多种语言 |
-| [Audio.cpp(本地)](/audiocpp) | audio.cpp后端，可切换10多个不同TTS模型 |
+| [Audio.cpp(本地)](/audiocpp) | audio.cpp后端，支持nvidia/vulkan/mps加速,支持克隆,可切换不同Q8量化模型 (omnivoice,qwen3_tts,ming3_tts,confucius4_tts,cosyvoice3,moss_tts_nano,voxcpm2,fish_audio,index_tts2,higgs_audio_tts,dots_tts,firered_audio,breeze_tts,irodori_tts,chatterbox,audio8_tts,moss_tts_local) |
+| `Qwen3-TTS(内置)` | 阿里本地模型，支持nvidia/mps加速，速度较慢，支持克隆，中英日为主，十多种语言 |
 | `DeepSeek` | DeepSeek的语音合成付费API，国内推荐尝试 |
-| `F5-TTS(内置)` | 中英法德意日韩越等，支持克隆 |
+| `F5-TTS(内置)` | 中英法德意日韩越等，支持克隆，支持nvidia/mps加速 |
 | [fish.audio](/fishaudioapi) | 在线配音服务，可作为 Elevenlabs.io 的平替，效果较好，需到 fish.audio 网站开通会员 |
 | deepseek | 在线配音服务，v4.19起可用，支持20+语言 |
-| `OmniVoice(内置)` | 支持所有内置语言，支持克隆 |
-| `Confucius(内置)` | 支持中英等14种语言，支持克隆 |
-| `ChatterBox(内置)` | 拉丁语系为主，支持克隆 |
+| `OmniVoice(内置)` | 支持所有内置语言，支持克隆,支持nvidia/mps加速 |
+| `Confucius(内置)` | 支持中英等14种语言，支持克隆,支持nvidia/mps加速 |
+| `ChatterBox(内置)` | 拉丁语系为主，支持克隆,支持nvidia/mps加速 |
 | `ZipVoice中英(内置)` | 中英语言，支持克隆，纯CPU运行 |
-| `Moss-TTS-Nano(内置)` | 中英等20多种主要语言，支持克隆 |
-| `Higgs-audio-v3(内置)` | 中英等多语言，支持克隆,cuda加速需10G显存，cpu运行需20G内存 |
+| `Moss-TTS-Nano(内置)` | 中英等20多种主要语言，支持克隆,支持nvidia/mps加速 |
+| `Higgs-audio-v3(内置)` | 中英等多语言，支持克隆,cuda加速需10G显存，cpu运行需20G内存,支持nvidia/mps加速 |
 | `gTTS(免费)` | 支持所有内置语言，Google家的，国内需科学上网且VPN节点稳定，效果一般般 |
 
 - **`配音角色`**：选择渠道后，在`配音角色`下拉框中选择发音人(如果无发音人，请先选择`目标语言`)，非`clone`配音角色可点击`试听`按钮预览声音。
@@ -409,10 +407,9 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 
 ### 步骤 6：开始执行
 
-![](https://pvtr2.pyvideotrans.com/1794902202239_image.png)
 - **`导入发音语言srt`**：如果已有原始srt字幕，不想再次识别，可点击该按钮导入，注意仅单视频模式有效
 - **`导入目标语言srt`**：如果已有翻译好的目标语言srt字幕，不想再次翻译，可点击该按钮导入，注意仅单视频模式有效
-- **`启用硬件加速`**：该复选框后会显示`可用硬件加速器列表`，如果你有英伟达显卡，可选中硬件加速和CUDA，语音识别阶段速度数倍提升。**v4.19** 起 `faster-whipser/audio.cpp/whipser_cpp` 等部分渠道可选中硬件加速器列表中的`vulkan`使用 AMD/Intel 显卡加速。
+- **`启用硬件加速`**：选中硬件加速后，会首选使用 nvidia-cuda加速,或metal/mps加速，`Audio.cpp`渠道当cuda加速不可用时，会尝试vulkan加速，保底cpu运行
 - **`开始执行`**：点击开始执行按钮，底部进度条实时显示进度，点击打开输出文件夹，完成后翻译视频自动保存到输出文件夹。
 
 ![](https://pvtr2.pyvideotrans.com/1786699282500_image.png)
@@ -433,9 +430,9 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 
 | 界面元素 | 说明 |
 |------|------|
-| 降噪 | 清除背景噪声，默认使用onnx模型并始终在cpu上处理，若有英伟达显卡可在`高级选项--降噪模型`中选择`zipenhancer`模型,将使用`audio.cpp`GPU加速 |
+| 降噪 | 清除背景噪声，默认使用onnx模型并始终在cpu上处理，若有英伟达显卡可在`高级选项--降噪模型`中选择`zipenhancer`模型,将使用`audio.cpp`后端运行 |
 | 默认标点/恢复标点/删除标点 | 选择删除标点，会将所有标点使用空格替换，恢复标点会尝试恢复丢失的标点符号 |
-| 分离人声背景声 | 将人声与背景音乐分离，默认使用onnx模型始终在cpu上处理，若有英伟达显卡可在`高级选项--人声背景分离模型`中选择`mel_band_roformer`，将使用`audio.cpp`和`mel-band-roformer-q8_0.gguf`模型在GPU上加速执行|
+| 分离人声背景声 | 将人声与背景音乐分离，默认使用onnx模型始终在cpu上处理，若有英伟达显卡可在`高级选项--人声背景分离模型`中选择`mel_band_roformer/bs_roformer`，将使用`audio.cpp`后端执行|
 | 重新嵌入背景声 | 在配音完成后，将背景声重新混入配音中 |
 | 背景音量 | 调整背景音量（0.0-2.0） |
 | 背景音短时拉长/循环|选择当配音时长大于背景时长时如何处理：背景音短时拉长或背景音短时循环|
@@ -682,10 +679,42 @@ Windows 默认会隐藏后缀名，导致你分不清哪个是视频、音频或
 ### Q: 如何使用硬件加速
 
 若有英伟达显卡，可选中`启用硬件加速`，使用`CUDA`加速运行，自 `v4.19` 起，硬件加速开始支持基于 vulkan 使用 AMD/Intel 显卡。
-通过选中`启用硬件加速`+`auto/vulkan`可启用，但需注意，目前只有`faster-whisper`渠道和`Audio.cpp`渠道支持`vulkan`硬件加速
+通过选中`启用硬件加速`可启用，但需注意，目前只有`faster-whisper`渠道和`Audio.cpp`渠道支持`vulkan`硬件加速
 
-在使用 `faster-whisper`渠道时，如果选中了`启用硬件加速`+`vulkan`，将自动使用 whisper_cpp+ggml模型，以便使用硬件加速
+### Q: 内置的模型自动下载和集成的三方二进制工具从哪里下载？
+答: 
+- 模型从 huggingface.co/modelscope.cn/hf-mirror.com 这些站点下载，首先对应模型的官方下载仓库，若官方未提供 huggingface 仓库，则本开发者搬运到 huggingface 或 modelscope.cn 后下载
+- 某些集成的第三方工具，如 audio.cpp / whisper.cpp 第一次使用时，将自动下载官方预编译好的二进制文件，均从 huggingface.co 下载，由于某些工具官方仅在 GitHub 发布，未存储于 huggingface, 因此本开发者自行搬运该工具至huggingface, 至于为什么不直接从 GitHub 下载， 原因是中国大陆非科学上网时，访问 github.com 要么极其缓慢，要么压根不可用，又无可靠镜像站，下载大文件几乎无法成功，而 huggingface.co 虽被墙，但国内镜像站点(hf-mirror.com)相对可靠速度也尚可。 
+> 
+> 下载地址 https://huggingface.co/mortimerme/repocollect/tree/main
 
+
+
+### Q: 能否增加 “配音慢速”和“视频加速”功能，用于配音后时长变短时的处理？
+
+答：目前暂不计划增加这个功能，原因主要是它在长视频里会显著增加时间轴处理和视频裁切拼接的复杂性，容易带来更多不同步和难以维护的问题。
+
+当前策略是：
+
+- 只有当“配音后时长 > 原语音时长”时，才做“配音加速 + 视频慢速”，把变长的配音压回去；
+- 当“配音后时长 < 原语音时长”时，不做“配音慢速 + 视频加速”，而是用静音填充剩余区间。
+
+不增加反向处理，主要有三点考虑：
+
+1. **长视频中变长和变短会混合出现，逻辑会变复杂**
+   一个长视频里，有些字幕片段配音后变长，有些变短。如果同时支持“配音加速/慢速”和“视频慢速/加速”，时间轴会同时出现正向和反向调整，计算、回退、边界处理和后续维护都会变得很混乱。
+
+2. **“视频加速”需要处理字幕之间的短静音区间，裁切拼接容易出错**
+   字幕片段之间原本有静音空白。如果做视频加速，这些空白对应的视频片段不能简单丢掉，需要单独保留、裁切、拼接。但这些区间可能只有几十到几百毫秒，而视频帧本身无法精确到毫秒级，过短片段很容易造成裁切错误和误差累积。相反，仅做“视频慢速”时，可以把这些空白直接并入前后字幕区间处理，切点更少、更稳定。
+
+3. **“配音加速 + 视频慢速”可以预先合并空白，减少误差累积**
+   在“配音变长”的场景下，可以预先将字幕区间后延，把字幕之间的空白合并进来，从而减少切点、降低误差累积，也避免过短片段导致错误。若反过来支持“配音慢速 + 视频加速”，这些空白就无法这样合并，处理复杂度和出错概率都会明显上升。
+
+所以，这不是简单加一个“慢速/加速”开关的问题，而是会牵动字幕区间、静音区间、视频帧裁切拼接和混合场景时间轴的整体逻辑。综合收益和风险，目前更倾向于保持现有策略：**只处理配音变长，变短用静音填充**。
+
+
+### Q: 第三方AI聚合渠道是你们推荐的吗？
+答：并非，第三方AI聚合渠道，均为第三方自行添加代码，开发者审核代码无明显错误后加入，若需使用，请自行到对应聚合平台了解价格、政策，并充值获取密钥，然后填写到软件中使用，若使用中有费用、安全、隐私等疑虑，请自行咨询该聚合平台。这些渠道均为免费添加，开发者不对此收取任何费用，也不承担任何责任和义务。
 
 ---
 

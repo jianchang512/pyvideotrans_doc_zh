@@ -18,10 +18,10 @@ description: 每个处理阶段的最优配置推荐
 
 | 配置级别 | 渠道 | 模型 | 说明 |
 |---------|------|------|------|
-| 免费推荐 | faster-whisper(内置) | large-v3 | 速度与质量兼顾 |
-| 免费备选 | openai-whisper(内置) | large-v3 | 准确度略高但速度略慢 |
+| 免费推荐 | faster-whisper(内置) | large-v3 | 速度与质量兼顾,支持nvidia加速 |
+| 免费推荐 | openai-whisper(内置) | large-v3 | 准确度略高但速度略慢，支持nvidia加速 |
+| 免费推荐 | Audio.cpp | moss_transcribe_diarize,parakeet_tdt,nemotron_asr,haas_asr,vibevoice_asr| Q8量化模型，支持nvidia/vulkan/metal加速 |
 | 免费备选 | Nemotron-3.5-asr-0.6b(内置) | - | 速度较快，拉丁语系为主，也支持日韩越 |
-| 免费备选 | Audio.cpp | qwen-asr等| Q8量化模型 |
 | 收费推荐 | OpenAI 语音识别 API| — | 效果优秀 |
 
 
@@ -29,36 +29,36 @@ description: 每个处理阶段的最优配置推荐
 
 | 配置级别 | 渠道 | 模型 | 说明 |
 |---------|------|------|------|
-| 免费推荐 | Qwen-ASR(内置) | 1.7B | 中文效果佳 |
-| 免费备选 | 阿里FunASR(内置) | paraformer-zh/sensevoice-small | 中文效果佳 |
+| 免费推荐 | Audio.cpp | fun_asr_nano,qwen3_asr,sense_asr,moss_transcribe_diarize| Q8量化模型，支持nvidia/vulkan/metal加速 |
+| 免费推荐 | Qwen-ASR(内置) | 1.7B | 中文效果佳但速度略慢，支持nvidia/mps加速 |
+| 免费备选 | 阿里FunASR(内置) | paraformer-zh/sensevoice-small | 中文效果佳，支持nvidia加速 |
 | 免费备选 | Firered中文(内置) | 小红书中文及中文方言 | 纯CPU运行 |
-| 免费备选 | Audio.cpp | qwen-asr/fun-asr等| Q8量化模型 |
-| 收费推荐 | 豆包语音识别大模型极速版/DeepSeek语音识别API  | — | 中文效果佳，在线API |
+| 收费推荐 | 豆包语音识别大模型极速版   | — | 中文效果佳，在线API |
+| 收费推荐 | DeepSeek语音识别API   | — | 中文效果佳，在线API |
 | 收费推荐 | 小米 mimo-v2.5-asr | — | 中文效果佳，在线API |
 | 收费备选 | 阿里百炼 ASR | — | 中文较佳，在线API |
 
-> 也可选择 `Audio.cpp渠道`+`qwen-asr/funasr`模型
 
 ### 日语视频
 
 | 配置级别 | 渠道 | 模型 | 说明 |
 |---------|------|------|------|
-| 免费推荐 | openai-whisper(内置) | large-v3 | 通用效果好 |
-| 免费推荐 | Qwen-ASR(内置)/阿里FunASR(内置) | sensevoice-small/Fun-ASR-nano | 中文为主，也支持日语 |
-| 免费推荐 | Nemotron-3.5-asr-0.6b(内置) | 英伟达开源多语言模型| 拉丁语系为主，也支持日韩越 |
-| 免费备选 | kotoba-tech/kotoba-whisper-v2.0 | 日语专用 |
+| 免费推荐 | openai-whisper(内置) | large-v3 | 通用效果好，支持nvidia加速 |
+| 免费推荐 | Audio.cpp | haas_asr| Q8量化模型，支持nvidia/vulkan/metal加速 |
+| 免费推荐 | Qwen-ASR(内置) | sensevoice-small/Fun-ASR-nano | 中文为主，也支持日语，支持nvidia/mps加速 |
+| 免费推荐 | Nemotron-3.5-asr-0.6b(内置) | 英伟达开源多语言模型| 拉丁语系为主，也支持日韩越，支持nvidia/mps加速 |
+| 免费备选 | kotoba-tech/kotoba-whisper-v2.0 | 日语专用，支持nvidia/mps加速 |
 | 收费推荐 | OpenAI 语音识别 API | — | 效果优秀 |
 
-> 也可选择 `Audio.cpp渠道`+`Nemotron/vibevoice-asr`模型
 
 ### 小语种视频
 
 | 配置级别 | 渠道 | 说明 |
 |---------|------|------|
-| 免费推荐 | openai-whisper(内置) large-v3 | 通用模型，支持数十种语言 |
+| 免费推荐 | openai-whisper(内置) large-v3 | 通用模型，支持数十种语言，支持nvidia加速 |
 | 免费推荐 | Dophin(内置) | 专门用于亚洲语言(批量语音转录界面可选择`自动检测`)，纯CPU运行 |
 | 免费推荐 | Omnilingual ASR(内置) | 1600多种语言(批量语音转录界面可选择`自动检测`)，纯CPU运行 |
-| 免费推荐 | Huggingface_ASR(内置) | huggingface.co上网友微调的各种小语种模型 |
+| 免费推荐 | Huggingface_ASR(内置) | huggingface.co上网友微调的各种小语种模型,支持nvidia/mps加速 |
 | 收费推荐 | Gemini 大模型识别 / OpenAI API | 小语种效果好 |
 
 **进一步提高识别质量**：
@@ -77,9 +77,9 @@ description: 每个处理阶段的最优配置推荐
 
 | 配置级别 | 渠道 | 说明 |
 |---------|------|------|
-| **首选** | DeepSeek / OpenAI ChatGPT / Gemini（最新模型） | AI 翻译质量最佳 |
-| 免费 | Google 翻译 / Microsoft 翻译 | 传统翻译，速度快 |
-| 本地 | M2M100 | 完全离线翻译 |
+| **首选** | DeepSeek / OpenAI ChatGPT / Gemini / xiaomi 等AI渠道  | AI 翻译质量最佳 |
+| 免费 | Google 翻译 / Microsoft 翻译 | 传统翻译，速度快,Google中国大陆需代理访问 |
+| 本地 | M2M100 | 完全离线翻译，效果不佳 |
 | 本地 | Hy-MT2-1.8B | 腾讯开源翻译模型 |
 
 **关键设置**：
@@ -97,9 +97,10 @@ description: 每个处理阶段的最优配置推荐
 | 配置级别 | 渠道 | 说明 |
 |---------|------|------|
 | 免费 | Edge-TTS | 微软免费接口，效果自然，支持所有语种 |
-| 本地 | Qwen-TTS、F5-TTS、OmniVoice、Confucius、Audio.cpp| 内置，支持克隆 |
+| [本地 Audio.cpp](/audiocpp) | 可选10多个TTS模型，第一次使用自动下载 audiocpp 二进制文件 | 支持nvidia/metal/vulkan加速   | 
+| 本地 | Qwen-TTS、F5-TTS、OmniVoice、Confucius| 内置，支持克隆，支持nvidia/mps加速 |
 | 收费 | 豆包语音合成2.0 / DeepSeek语音合成API  / Qwen-TTS(bailian) / 小米 / Minimaxi / OpenAI-TTS | 高质量商业 API |
-| 克隆 | OmniVoice / Confucius / Qwen-TTS / GPT-SOVITS / CosyVoice / F5-TTS / Index-TTS / ChatterBox / ZipVoice / FireRed3-TTS | 使用原视频音色 |
+| 克隆 | Audio.cpp / OmniVoice / Confucius / Qwen-TTS / GPT-SOVITS / CosyVoice / F5-TTS / Index-TTS / ChatterBox / ZipVoice / FireRed3-TTS | 使用原视频音色 |
 
 > [点击查看配音渠道详细信息和使用方法](/peiyinqudao)
 

@@ -12,6 +12,10 @@ Whisper_CPP 是 OpenAI Whisper 模型的 **C++ 高性能实现版本**，相比�
 
 Whisper_CPP 使用 GGML 格式模型文件（`.bin` 扩展名），支持以下模型：
 
+> 第一次使用时模型自动从 whisper.cpp 官方 huggingface.co 仓库下载
+> 模型下载地址: https://huggingface.co/ggerganov/whisper.cpp/tree/main
+> 
+
 | 模型文件 | 参数量 | 显存需求 | 识别效果 | 推荐场景 |
 |----------|--------|----------|----------|----------|
 | ggml-tiny.bin | 39M | ~1GB | 一般 | 快速测试 |
@@ -24,19 +28,28 @@ Whisper_CPP 使用 GGML 格式模型文件（`.bin` 扩展名），支持以下�
 | ggml-large-v3-turbo.bin | 1550M | ~10GB | 效果速度均衡 | 推荐首选 |
 
 
+> whisper.cpp 需要官方的二进制组件支持，第一次使用时自动下载从 huggingface 下载，文件来自whisper.cpp官方预编译包的搬运，至于为什么不支持从 whisper.cpp官方github下载，原因是中国大陆非科学上网时，访问github要么极其缓慢，要么压根不可访问，又无可靠镜像站，而 huggingface.co 虽被墙，但国内镜像站点(hf-mirror.com)相对可靠速度也尚可。 
+> 
+> -软件自动下载地址： https://huggingface.co/mortimerme/repocollect/tree/main
+> - 官方whisper.cpp 二进制下载地址： https://github.com/ggml-org/whisper.cpp/releases/  
+
 ### Windows 系统
 
-自 v4.08 版本起，windows上第一次使用时将自动下载[预编译GPU版本whisper-cublas-12.4.0-bin-x64.zip
-]并解压到 `软件目录/whisper-cpp`文件夹内。
+自 v4.08 版本起，windows上第一次使用时将自动下载 CUDA版(nvidia显卡)  或`vulkan`版(AMD/Intel显卡)并解压到 `软件目录/whisper-cpp`文件夹内。
 
-如果你想使用其他版本，可以自行打开该地址 https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.1 然后下载标有 `Win32`或`x64`的压缩包，解压后将`Releases`内的所有文件复制覆盖到 `软件目录/whisper-cpp`文件夹内即可
+如果你想使用其他版本，可以自行打开 whisper.cpp 官方网址:  https://github.com/ggml-org/whisper.cpp/releases/   
+下载标有 `bin-win`的压缩包，解压后将`Releases`内的所有文件复制覆盖到 `软件目录/whisper-cpp`文件夹内即可
 
 
-### macOS或Linux 系统
+### Linux 系统
 
-这2个系统下，你需要根据操作系统，下载符合该系统对应的预编译包，并将解压后的二进制文件和依赖复制到`软件目录/whisper-cpp`内，并赋予`whisper-cli`文件可执行权限。
+Linux系统下，下载 `whisper-bin-ubuntu-x64.tar.gz`版本，并将解压后的二进制文件和依赖复制到`软件目录/whisper-cpp`内
 
-如果不存在预编译包，需你自行根据仓库文档说明本地编译，然后将编译产物及so等依赖库复制到`软件目录/whisper-cpp`内，确保存在`whisper-cli`可执行文件。
+如果你的系统不是Ununtu,请到该页面 https://github.com/ggml-org/whisper.cpp/releases/  自行下载合适版本，或自行编译后放入 `软件目录/whisper-cpp` 文件夹内。
+
+### MacOS系统
+
+whisper.cpp官方未提高macos的预编译二进制包，因此你需要自行编译或通过`brew`安装后将`whisper-cli`文件复制到 `软件目录/whisper-cpp`文件夹内方可使用
 
 
 ## 下载载模型文件
