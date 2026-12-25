@@ -218,6 +218,7 @@ export default defineConfig({
 			{ text: 'x.ai TTS', link: '/xaitts' },
 			{ text: 'xiaomi TTS', link: '/mitts' },
 			{ text: '智谱AI GLM-TTS', link: '/zhipu-ai' },
+			{ text: 'Aniwaffle', link: '/aniwaffle' },
 			{ text: '自定义TTS-API', link: '/ttsapi' }
 			
 		]
