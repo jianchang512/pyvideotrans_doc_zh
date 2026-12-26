@@ -125,6 +125,7 @@ nverguo.wav#女儿国王说话
 | [302.AI](/302ai) | 聚合平台 | ⭐⭐ |
 | [Minimaxi](/minimaxi) | 需充值使用 | ⭐⭐ |
 | [小米 TTS](/mitts) | 小米 AI 开放平台 | ⭐⭐ |
+| [Aniwaffle](/aniwaffle) | 动漫风格角色音色，支持英语和日语，支持情绪标签和原生立体声 | — |
 | [X.AI TTS](/xaitts) | x.ai 平台 | ⭐⭐ |
 | [fish.audio ](/fishaudioapi) | 可平替 Elevenlabs ,国人开发，中文效果更佳 | ⭐⭐ |
 | 硅基流动 | 在 翻译设置--硅基流动--选择使用的模型 |
